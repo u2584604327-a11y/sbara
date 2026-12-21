@@ -85,6 +85,7 @@ jobs:
           expect_running
           echo "PASS: opt-in, Home, screen off, Force stop and explicit reopen"
 
+          fresh() { adb shell am force-stop "$pkg"; start; }
           ui_regex='import re,sys,xml.etree.ElementTree as E; n=next((n for n in E.fromstring(sys.stdin.read()).iter("node") if re.search(sys.argv[1],n.get("text","") or "", re.IGNORECASE) and (not sys.argv[2] or n.get("class")==sys.argv[2])),None); v=list(map(int,re.findall(r"\d+",n.get("bounds","")))) if n is not None else []; print((v[0]+v[2])//2,(v[1]+v[3])//2) if len(v)==4 else None'
           dump() {
             timeout 20 adb shell uiautomator dump /sdcard/bara-ui.xml >/dev/null
@@ -126,12 +127,12 @@ jobs:
           tap '^Save$' android.widget.Button
           tap '^Save$' android.widget.Button
           dump | grep 'Start focus · 50 min' >/dev/null
-          start
+          fresh
           tap 'Temporary focus' android.widget.Button
           dump | grep 'Start focus · 50 min' >/dev/null
           echo "PASS: focus presets, cancel, custom bounds, and last-used duration survives reopening"
 
-          start
+          fresh
           tap '^Rules & appearance$' android.widget.Button
           tap '^Break length:' android.widget.Button
           tap '^10 min$' android.widget.RadioButton
@@ -146,7 +147,7 @@ jobs:
           dump | grep 'Extension length: 7 min' >/dev/null
           adb shell run-as "$pkg" cat shared_prefs/barapause.xml | grep 'name="break_seconds" value="600"' >/dev/null
           adb shell run-as "$pkg" cat shared_prefs/barapause.xml | grep 'name="extension_seconds" value="420"' >/dev/null
-          start
+          fresh
           tap '^Limited apps$' android.widget.Button
           tap '.*' android.widget.EditText
           adb shell input text Settings
