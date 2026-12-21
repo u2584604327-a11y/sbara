@@ -312,53 +312,27 @@ class AppPickerActivity : Activity() {
         renderItems()
     }
 
-    private fun duration(s:Int):String =
-        if(s<60) "$s "+L10n.t(this,"seconds") else "${s/60} "+L10n.t(this,"minute")
+    private fun duration(s: Int): String = DurationPicker.label(this, s)
 
-    private fun chooseDuration(app:Installed) {
-        val options=mutableListOf<Pair<String,Int>>()
-        if(prefs.testMode) { options.add("30 "+L10n.t(this,"seconds") to 30);options.add("1 "+L10n.t(this,"minute") to 60) }
-        listOf(5,10,15,20,30,45,60).forEach { options.add("$it "+L10n.t(this,"minute") to it*60) }
-        val labels=options.map { it.first }.toMutableList()
-        labels.add(L10n.t(this,"custom")+"…")
-        AlertDialog.Builder(this).setTitle(app.label+" · "+L10n.t(this,"limit"))
-            .setItems(labels.toTypedArray()) { _, which ->
-                if(which==options.size) customMinutes(app)
-                else saveDuration(app,options[which].second)
-            }.setNegativeButton(L10n.t(this,"cancel"),null).show()
-    }
-
-    private fun customMinutes(app:Installed) {
-        val input=EditText(this).apply {
-            inputType=InputType.TYPE_CLASS_NUMBER
-            hint=L10n.t(this@AppPickerActivity,"enter_minutes")
-            setText(((prefs.rules()[app.pkg]?.limitSeconds ?:1200)/60).coerceAtLeast(1).toString())
-            setSelectAllOnFocus(true)
+    private fun chooseDuration(app: Installed) {
+        val previous = prefs.rules()[app.pkg]
+        val testing = prefs.testMode
+        if (testing && previous == null) {
+            android.widget.Toast.makeText(this, L10n.t(this, "duration_select_first"), android.widget.Toast.LENGTH_SHORT).show()
+            return
         }
-        val wrapper=LinearLayout(this).apply {
-            setPadding(Ui.dp(this@AppPickerActivity,22),0,Ui.dp(this@AppPickerActivity,22),0)
-            addView(input)
+        val current = prefs.ruleLimitSeconds(app.pkg, previous?.limitSeconds ?: 1200)
+        DurationPicker.show(this, app.label + " · " + L10n.t(this,"limit"), if (testing) "test_rule" else "rule",
+            if (testing) 1 else 60, if (testing) 15..60 else 1..240,
+            if (testing) listOf(15, 30, 45, 60) else listOf(5, 10, 15, 20, 30, 45, 60), current) {
+            saveDuration(app, it)
         }
-        val dialog=AlertDialog.Builder(this).setTitle(L10n.t(this,"custom"))
-            .setView(wrapper).setNegativeButton(L10n.t(this,"cancel"),null)
-            .setPositiveButton(L10n.t(this,"save"),null).create()
-        dialog.setOnShowListener {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-                val min=input.text.toString().toIntOrNull()
-                if(min==null || min !in 1..240) {
-                    input.error=L10n.t(this,"invalid_minutes")
-                } else {
-                    saveDuration(app,min*60);dialog.dismiss()
-                }
-            }
-        }
-        dialog.show()
     }
 
     private fun saveDuration(app:Installed,seconds:Int) {
         val prev=prefs.rules()[app.pkg]
         if (prefs.testMode && seconds<=60) {
-            if (prev==null) prefs.putRule(AppRule(app.pkg,app.label,20,true,1200))
+            if (prev == null) return
             prefs.setTestLimitSeconds(app.pkg,seconds)
         } else {
             prefs.putRule(AppRule(app.pkg,app.label,(seconds/60).coerceAtLeast(1),prev?.enabled ?: true,seconds))
