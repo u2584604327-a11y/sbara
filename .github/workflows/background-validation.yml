@@ -44,7 +44,11 @@ jobs:
         run: |
           set -eu
           sudo chmod a+rw /dev/kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          command -v sdkmanager avdmanager adb
+          set +o pipefail
           yes | sdkmanager --licenses >/dev/null
+          set -o pipefail
           sdkmanager "system-images;android-35;google_apis;x86_64" emulator
           echo no | avdmanager create avd -n bara-ci -k "system-images;android-35;google_apis;x86_64" --force
           nohup "$ANDROID_HOME/emulator/emulator" -avd bara-ci -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim -no-snapshot > /tmp/bara-emulator.log 2>&1 &
@@ -61,7 +65,7 @@ jobs:
           adb shell cmd appops set "$pkg" SYSTEM_ALERT_WINDOW allow
           adb shell pm grant "$pkg" android.permission.POST_NOTIFICATIONS
           start() { adb shell am start -W -n "$pkg/app.barapause.mobile.SplashActivity"; sleep 4; }
-          service() { adb shell dumpsys activity services "$pkg" | grep -q "isForeground=true"; }
+          service() { adb shell dumpsys activity services "$pkg" | grep "isForeground=true" >/dev/null; }
           expect_running() { for i in {1..10}; do if service; then return 0; fi; sleep 1; done; adb shell dumpsys activity services "$pkg"; return 1; }
           start
           if service; then echo "Monitor started without opt-in"; exit 1; fi
