@@ -85,7 +85,7 @@ jobs:
           expect_running
           echo "PASS: opt-in, Home, screen off, Force stop and explicit reopen"
 
-          ui_regex='import re,sys,xml.etree.ElementTree as E; n=next((n for n in E.fromstring(sys.stdin.read()).iter("node") if re.search(sys.argv[1],n.get("text","") or "") and (not sys.argv[2] or n.get("class")==sys.argv[2])),None); v=list(map(int,re.findall(r"\d+",n.get("bounds","")))) if n is not None else []; print((v[0]+v[2])//2,(v[1]+v[3])//2) if len(v)==4 else None'
+          ui_regex='import re,sys,xml.etree.ElementTree as E; n=next((n for n in E.fromstring(sys.stdin.read()).iter("node") if re.search(sys.argv[1],n.get("text","") or "", re.IGNORECASE) and (not sys.argv[2] or n.get("class")==sys.argv[2])),None); v=list(map(int,re.findall(r"\d+",n.get("bounds","")))) if n is not None else []; print((v[0]+v[2])//2,(v[1]+v[3])//2) if len(v)==4 else None'
           dump() {
             timeout 20 adb shell uiautomator dump /sdcard/bara-ui.xml >/dev/null
             adb shell cat /sdcard/bara-ui.xml
@@ -130,6 +130,37 @@ jobs:
           tap 'Temporary focus' android.widget.Button
           dump | grep 'Start focus · 50 min' >/dev/null
           echo "PASS: focus presets, cancel, custom bounds, and last-used duration survives reopening"
+
+          start
+          tap '^Rules & appearance$' android.widget.Button
+          tap '^Break length:' android.widget.Button
+          tap '^10 min$' android.widget.RadioButton
+          tap '^Save$' android.widget.Button
+          dump | grep 'Break length: 10 min' >/dev/null
+          tap '^Extension length:' android.widget.Button
+          tap '^Custom · min$' android.widget.RadioButton
+          tap '.*' android.widget.EditText
+          adb shell input keyevent KEYCODE_MOVE_END 67 67 67
+          adb shell input text 7
+          tap '^Save$' android.widget.Button
+          dump | grep 'Extension length: 7 min' >/dev/null
+          adb shell run-as "$pkg" cat shared_prefs/barapause.xml | grep 'name="break_seconds" value="600"' >/dev/null
+          adb shell run-as "$pkg" cat shared_prefs/barapause.xml | grep 'name="extension_seconds" value="420"' >/dev/null
+          start
+          tap '^Limited apps$' android.widget.Button
+          tap '.*' android.widget.EditText
+          adb shell input text Settings
+          adb shell input keyevent KEYCODE_BACK
+          sleep 1
+          tap '^20 min.*✎' android.widget.TextView
+          tap '^30 min$' android.widget.RadioButton
+          tap '^Save$' android.widget.Button
+          dump | grep '30 min.*✎' >/dev/null
+          tap '^30 min.*✎' android.widget.TextView
+          tap '^45 min$' android.widget.RadioButton
+          tap '^Cancel$' android.widget.Button
+          dump | grep '30 min.*✎' >/dev/null
+          echo "PASS: break preset, custom extension and app rule cancel preserves the saved limit"
           BARA_SMOKE
       - name: Enable KVM
         run: sudo chmod a+rw /dev/kvm
