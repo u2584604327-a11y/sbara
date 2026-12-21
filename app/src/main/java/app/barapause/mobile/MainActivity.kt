@@ -1,1 +1,231 @@
-cGFja2FnZSBhcHAuYmFyYXBhdXNlLm1vYmlsZQoKaW1wb3J0IGFuZHJvaWQuTWFuaWZlc3QKaW1wb3J0IGFuZHJvaWQuYXBwLkFjdGl2aXR5CmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuSW50ZW50CmltcG9ydCBhbmRyb2lkLm5ldC5VcmkKaW1wb3J0IGFuZHJvaWQub3MuQnVpbGQKaW1wb3J0IGFuZHJvaWQub3MuQnVuZGxlCmltcG9ydCBhbmRyb2lkLnByb3ZpZGVyLlNldHRpbmdzCmltcG9ydCBhbmRyb2lkLndpZGdldC5JbWFnZVZpZXcKaW1wb3J0IGFuZHJvaWQud2lkZ2V0LkxpbmVhckxheW91dAppbXBvcnQgYW5kcm9pZC53aWRnZXQuU2Nyb2xsVmlldwppbXBvcnQgYW5kcm9pZC53aWRnZXQuU3dpdGNoCgpjbGFzcyBNYWluQWN0aXZpdHkgOiBBY3Rpdml0eSgpIHsKICAgIHByaXZhdGUgbGF0ZWluaXQgdmFyIHBhZ2U6IFNjcm9sbFZpZXcKICAgIHByaXZhdGUgbGF0ZWluaXQgdmFyIHByZWZzOiBQcmVmcwogICAgcHJpdmF0ZSBsYXRlaW5pdCB2YXIgc3RhdHVzVGV4dDogYW5kcm9pZC53aWRnZXQuVGV4dFZpZXcKCiAgICBvdmVycmlkZSBmdW4gb25DcmVhdGUoc2F2ZWRJbnN0YW5jZVN0YXRlOiBCdW5kbGU/KSB7CiAgICAgICAgc3VwZXIub25DcmVhdGUoc2F2ZWRJbnN0YW5jZVN0YXRlKQogICAgICAgIHByZWZzID0gUHJlZnModGhpcykKICAgICAgICBBcHBlYXJhbmNlLmFwcGx5V2luZG93KHRoaXMpCiAgICAgICAgcmVuZGVyKCkKICAgIH0KCiAgICBvdmVycmlkZSBmdW4gb25SZXN1bWUoKSB7CiAgICAgICAgc3VwZXIub25SZXN1bWUoKQogICAgICAgIC8vIE9ubHkgcmVjb3ZlciB3aGVuIHRoZSBvd25lciBleHBsaWNpdGx5IGVuYWJsZWQgbW9uaXRvcmluZy4gQW5kcm9pZCAxMysKICAgICAgICAvLyBzeXN0ZW0gRm9yY2UgU3RvcC9UYXNrIE1hbmFnZXIgU3RvcCBjYW5ub3QgYmUgYnlwYXNzZWQgYnkgYSBiYWNrZ3JvdW5kIGpvYi4KICAgICAgICBpZiAoOjpwcmVmcy5pc0luaXRpYWxpemVkICYmIHByZWZzLm1vbml0b3JpbmdFbmFibGVkICYmCiAgICAgICAgICAgIFBlcm1pc3Npb25VdGlscy5oYXNVc2FnZUFjY2Vzcyh0aGlzKSAmJiBQZXJtaXNzaW9uVXRpbHMuaGFzT3ZlcmxheSh0aGlzKSkgewogICAgICAgICAgICBpZiAoIU1vbml0b3JpbmdTZXJ2aWNlLmlzUnVubmluZykgewogICAgICAgICAgICAgICAgdHJ5IHsKICAgICAgICAgICAgICAgICAgICB2YWwgaT1JbnRlbnQodGhpcyxNb25pdG9yaW5nU2VydmljZTo6Y2xhc3MuamF2YSkKICAgICAgICAgICAgICAgICAgICBpZihCdWlsZC5WRVJTSU9OLlNES19JTlQ+PTI2KXN0YXJ0Rm9yZWdyb3VuZFNlcnZpY2UoaSkgZWxzZSBzdGFydFNlcnZpY2UoaSkKICAgICAgICAgICAgICAgICAgICBwcmVmcy5yZWNvcmRNb25pdG9yRGlhZ25vc3RpYygicmVzdW1lX3JlY292ZXJ5Iiwic3RhcnRlZCIpCiAgICAgICAgICAgICAgICB9IGNhdGNoKGU6RXhjZXB0aW9uKSB7CiAgICAgICAgICAgICAgICAgICAgcHJlZnMucmVjb3JkTW9uaXRvckRpYWdub3N0aWMoInJlc3VtZV9yZWNvdmVyeSIsCiAgICAgICAgICAgICAgICAgICAgICAgICJibG9ja2VkOiIrZS5qYXZhQ2xhc3Muc2ltcGxlTmFtZSkKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgIH0KICAgICAgICBpZiAoOjpzdGF0dXNUZXh0LmlzSW5pdGlhbGl6ZWQpIHsgQXBwZWFyYW5jZS5hcHBseVdpbmRvdyh0aGlzKTsgcmVuZGVyKCkgfQogICAgfQoKICAgIHByaXZhdGUgZnVuIHJlbmRlcigpIHsKICAgICAgICB2YWwgcm9vdCA9IFVpLmNvbHVtbih0aGlzKQogICAgICAgIHZhbCBoZXJvID0gTGluZWFyTGF5b3V0KHRoaXMpLmFwcGx5IHsKICAgICAgICAgICAgb3JpZW50YXRpb24gPSBMaW5lYXJMYXlvdXQuSE9SSVpPTlRBTAogICAgICAgICAgICBncmF2aXR5ID0gYW5kcm9pZC52aWV3LkdyYXZpdHkuQ0VOVEVSX1ZFUlRJQ0FMCiAgICAgICAgICAgIHNldFBhZGRpbmcoZHAoMTgpLCBkcCgxNiksIGRwKDE4KSwgZHAoMTYpKQogICAgICAgICAgICBiYWNrZ3JvdW5kID0gVWkuY2FyZEJhY2tncm91bmQodGhpc0BNYWluQWN0aXZpdHkpCiAgICAgICAgfQogICAgICAgIGhlcm8uYWRkVmlldyhJbWFnZVZpZXcodGhpcykuYXBwbHkgewogICAgICAgICAgICBzZXRJbWFnZVJlc291cmNlKFIuZHJhd2FibGUuY2FweWJhcmFfbWFzY290KQogICAgICAgICAgICBsYXlvdXRQYXJhbXMgPSBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKGRwKDkyKSwgZHAoOTIpKQogICAgICAgIH0pCiAgICAgICAgaGVyby5hZGRWaWV3KExpbmVhckxheW91dCh0aGlzKS5hcHBseSB7CiAgICAgICAgICAgIG9yaWVudGF0aW9uID0gTGluZWFyTGF5b3V0LlZFUlRJQ0FMCiAgICAgICAgICAgIHNldFBhZGRpbmcoZHAoMTYpLCAwLCAwLCAwKQogICAgICAgICAgICBhZGRWaWV3KFVpLnRpdGxlKHRoaXNATWFpbkFjdGl2aXR5LCAiQmFyYVBhdXNlIikpCiAgICAgICAgICAgIGFkZFZpZXcoVWkudGV4dCh0aGlzQE1haW5BY3Rpdml0eSwgTDEwbi50KHRoaXNATWFpbkFjdGl2aXR5LCJob21lX2Rlc2MiKSwgMTQuNWYpKQogICAgICAgIH0sIExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMoMCwgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcy5XUkFQX0NPTlRFTlQsIDFmKSkKICAgICAgICByb290LmFkZFZpZXcoaGVybykKCiAgICAgICAgc3RhdHVzVGV4dCA9IFVpLnRleHQodGhpcywgIiIsIDE0LjVmKQogICAgICAgIHJvb3QuYWRkVmlldyhzdGF0dXNUZXh0KQoKICAgICAgICByb290LmFkZFZpZXcoVWkuYnV0dG9uKHRoaXMsICLwn4yQICIgKyBMMTBuLnQodGhpcywibGFuZ3VhZ2UiKSArICIgwrcgIiArCiAgICAgICAgICAgIEwxMG4udCh0aGlzLCB3aGVuIChwcmVmcy5sYW5ndWFnZSkgewogICAgICAgICAgICAgICAgInpoLUhhbnMiIC0+ICJsYW5ndWFnZV96aCIKICAgICAgICAgICAgICAgICJ6aC1IYW50IiAtPiAibGFuZ3VhZ2VfdHciCiAgICAgICAgICAgICAgICAiamEiIC0+ICJsYW5ndWFnZV9qYSIKICAgICAgICAgICAgICAgICJlbiIgLT4gImxhbmd1YWdlX2VuIgogICAgICAgICAgICAgICAgZWxzZSAtPiAibGFuZ3VhZ2Vfc3lzdGVtIgogICAgICAgICAgICB9KSkgewogICAgICAgICAgICB2YWwgY29kZXM9bGlzdE9mKCJzeXN0ZW0iLCJ6aC1IYW5zIiwiemgtSGFudCIsImVuIiwiamEiKQogICAgICAgICAgICB2YWwga2V5cz1saXN0T2YoImxhbmd1YWdlX3N5c3RlbSIsImxhbmd1YWdlX3poIiwibGFuZ3VhZ2VfdHciLCJsYW5ndWFnZV9lbiIsImxhbmd1YWdlX2phIikKICAgICAgICAgICAgYW5kcm9pZC5hcHAuQWxlcnREaWFsb2cuQnVpbGRlcih0aGlzKS5zZXRUaXRsZShMMTBuLnQodGhpcywibGFuZ3VhZ2UiKSkKICAgICAgICAgICAgICAgIC5zZXRTaW5nbGVDaG9pY2VJdGVtcyhrZXlzLm1hcCB7IEwxMG4udCh0aGlzLGl0KSB9LnRvVHlwZWRBcnJheSgpLGNvZGVzLmluZGV4T2YocHJlZnMubGFuZ3VhZ2UpKSB7IGQsbiAtPgogICAgICAgICAgICAgICAgICAgIHByZWZzLmxhbmd1YWdlPWNvZGVzW25dCiAgICAgICAgICAgICAgICAgICAgV2lkZ2V0VXBkYXRlci5yZWZyZXNoKHRoaXMpCiAgICAgICAgICAgICAgICAgICAgZC5kaXNtaXNzKCkKICAgICAgICAgICAgICAgICAgICByZW5kZXIoKQogICAgICAgICAgICAgICAgfS5zaG93KCkKICAgICAgICB9KQogICAgICAgIHJvb3QuYWRkVmlldyhVaS5zZWN0aW9uKHRoaXMsIEwxMG4udCh0aGlzLCJwZXJtaXNzaW9ucyIpKSkKICAgICAgICByb290LmFkZFZpZXcoVWkudGV4dCh0aGlzLAogICAgICAgICAgICBMMTBuLnQodGhpcywicGVybWlzc2lvbl9kZXRhaWwiKSwKICAgICAgICAgICAgMTMuNWYKICAgICAgICApKQogICAgICAgIHJvb3QuYWRkVmlldyhVaS5idXR0b24odGhpcywgIuKRoCAiK0wxMG4udCh0aGlzLCJ1c2FnZV9wZXJtaXNzaW9uIikpIHsKICAgICAgICAgICAgc3RhcnRBY3Rpdml0eShJbnRlbnQoU2V0dGluZ3MuQUNUSU9OX1VTQUdFX0FDQ0VTU19TRVRUSU5HUykpCiAgICAgICAgfSkKICAgICAgICByb290LmFkZFZpZXcoVWkuYnV0dG9uKHRoaXMsICLikaEgIitMMTBuLnQodGhpcywib3ZlcmxheV9wZXJtaXNzaW9uIikpIHsKICAgICAgICAgICAgc3RhcnRBY3Rpdml0eShJbnRlbnQoU2V0dGluZ3MuQUNUSU9OX01BTkFHRV9PVkVSTEFZX1BFUk1JU1NJT04sIFVyaS5wYXJzZSgicGFja2FnZTokcGFja2FnZU5hbWUiKSkpCiAgICAgICAgfSkKICAgICAgICBpZiAoQnVpbGQuVkVSU0lPTi5TREtfSU5UID49IDMzKSB7CiAgICAgICAgICAgIHJvb3QuYWRkVmlldyhVaS5idXR0b24odGhpcywgIuKRoiAiK0wxMG4udCh0aGlzLCJub3RpZmljYXRpb25fcGVybWlzc2lvbiIpKSB7CiAgICAgICAgICAgICAgICByZXF1ZXN0UGVybWlzc2lvbnMoYXJyYXlPZihNYW5pZmVzdC5wZXJtaXNzaW9uLlBPU1RfTk9USUZJQ0FUSU9OUyksIDcpCiAgICAgICAgICAgIH0pCiAgICAgICAgfQoKICAgICAgICByb290LmFkZFZpZXcoVWkuc2VjdGlvbih0aGlzLCBMMTBuLnQodGhpcywic3RhdHVzIikpKQogICAgICAgIHZhbCBtb25pdG9yU3dpdGNoID0gU3dpdGNoKHRoaXMpLmFwcGx5IHsKICAgICAgICAgICAgdGV4dCA9IEwxMG4udCh0aGlzQE1haW5BY3Rpdml0eSwibW9uaXRvciIpCiAgICAgICAgICAgIHRleHRTaXplID0gMThmCiAgICAgICAgICAgIGlzQ2hlY2tlZCA9IHByZWZzLm1vbml0b3JpbmdFbmFibGVkCiAgICAgICAgICAgIHNldFBhZGRpbmcoMCwgZHAoMTgpLCAwLCBkcCg4KSkKICAgICAgICAgICAgc2V0T25DaGVja2VkQ2hhbmdlTGlzdGVuZXIgeyBfLCBjaGVja2VkIC0+CiAgICAgICAgICAgICAgICBpZiAoY2hlY2tlZCAmJiAoIVBlcm1pc3Npb25VdGlscy5oYXNVc2FnZUFjY2Vzcyh0aGlzQE1haW5BY3Rpdml0eSkgfHwgIVBlcm1pc3Npb25VdGlscy5oYXNPdmVybGF5KHRoaXNATWFpbkFjdGl2aXR5KSkpIHsKICAgICAgICAgICAgICAgICAgICBpc0NoZWNrZWQgPSBmYWxzZQogICAgICAgICAgICAgICAgICAgIHByZWZzLm1vbml0b3JpbmdFbmFibGVkID0gZmFsc2UKICAgICAgICAgICAgICAgICAgICByZWZyZXNoU3RhdHVzKEwxMG4udCh0aGlzQE1haW5BY3Rpdml0eSwiYXV0aG9yaXplX2ZpcnN0IikpCiAgICAgICAgICAgICAgICAgICAgcmV0dXJuQHNldE9uQ2hlY2tlZENoYW5nZUxpc3RlbmVyCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICBwcmVmcy5tb25pdG9yaW5nRW5hYmxlZCA9IGNoZWNrZWQKICAgICAgICAgICAgICAgIHZhbCBpID0gSW50ZW50KHRoaXNATWFpbkFjdGl2aXR5LCBNb25pdG9yaW5nU2VydmljZTo6Y2xhc3MuamF2YSkKICAgICAgICAgICAgICAgIGlmIChjaGVja2VkKSB7CiAgICAgICAgICAgICAgICAgICAgaWYgKEJ1aWxkLlZFUlNJT04uU0RLX0lOVCA+PSAyNikgc3RhcnRGb3JlZ3JvdW5kU2VydmljZShpKSBlbHNlIHN0YXJ0U2VydmljZShpKQogICAgICAgICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgICAgICAgICBzdG9wU2VydmljZShpKQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgcmVmcmVzaFN0YXR1cygpCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgcm9vdC5hZGRWaWV3KG1vbml0b3JTd2l0Y2gpCiAgICAgICAgcm9vdC5hZGRWaWV3KFVpLmJ1dHRvbih0aGlzLCBMMTBuLnQodGhpcywiZGlhZ25vc3RpY3MiKSkgewogICAgICAgICAgICB2YWwgYmVhdCA9IHByZWZzLm1vbml0b3JEaWFnbm9zdGljKCJoZWFydGJlYXQiKS50b0xvbmdPck51bGwoKSA/OiAwTAogICAgICAgICAgICB2YWwgYWxpdmUgPSBiZWF0ID4gMCAmJiBTeXN0ZW0uY3VycmVudFRpbWVNaWxsaXMoKSAtIGJlYXQgPCAxMF8wMDBMCiAgICAgICAgICAgIHZhbCByZXBvcnQgPSAoaWYgKGFsaXZlKSBMMTBuLnQodGhpcywiZGlhZ19ydW5uaW5nIikgZWxzZSBMMTBuLnQodGhpcywiZGlhZ19zdG9wcGVkIikpICsKICAgICAgICAgICAgICAgICJcbiIgKyBMMTBuLnQodGhpcywiZGlhZ19mZyIpICsgIjogIiArIHByZWZzLm1vbml0b3JEaWFnbm9zdGljKCJmb3JlZ3JvdW5kIikgKwogICAgICAgICAgICAgICAgIlxuIiArIEwxMG4udCh0aGlzLCJkaWFnX2VsYXBzZWQiKSArICI6ICIgKyBwcmVmcy5tb25pdG9yRGlhZ25vc3RpYygic2Vjb25kcyIpICsgInMiICsKICAgICAgICAgICAgICAgICJcbiIgKyBMMTBuLnQodGhpcywiZGlhZ19yZWFzb24iKSArICI6ICIgKyBwcmVmcy5tb25pdG9yRGlhZ25vc3RpYygicmVhc29uIikgKwogICAgICAgICAgICAgICAgIlxuIiArIEwxMG4udCh0aGlzLCJkaWFnX3RyaWdnZXIiKSArICI6ICIgKyBwcmVmcy5tb25pdG9yRGlhZ25vc3RpYygibGFzdF90cmlnZ2VyIikgKwogICAgICAgICAgICAgICAgIlxuIiArIEwxMG4udCh0aGlzLCJkaWFnX2Vycm9yIikgKyAiOiAiICsgcHJlZnMubW9uaXRvckRpYWdub3N0aWMoImVycm9yIikgKwogICAgICAgICAgICAgICAgIlxuIiArICJCb290OiAiICsgcHJlZnMubW9uaXRvckRpYWdub3N0aWMoImJvb3RfZXJyb3IiKSArCiAgICAgICAgICAgICAgICAiXG4iICsgIlJlc3VtZTogIiArIHByZWZzLm1vbml0b3JEaWFnbm9zdGljKCJyZXN1bWVfcmVjb3ZlcnkiKSArCiAgICAgICAgICAgICAgICAiXG4iICsgIlByb2ZpbGU6ICIgKyBwcmVmcy5tb25pdG9yRGlhZ25vc3RpYygicHJvZmlsZV9jaGFuZ2UiKQogICAgICAgICAgICBhbmRyb2lkLmFwcC5BbGVydERpYWxvZy5CdWlsZGVyKHRoaXMpLnNldFRpdGxlKEwxMG4udCh0aGlzLCJkaWFnbm9zdGljcyIpKQogICAgICAgICAgICAgICAgLnNldE1lc3NhZ2UocmVwb3J0KS5zZXRQb3NpdGl2ZUJ1dHRvbigiT0siLG51bGwpLnNob3coKQogICAgICAgIH0pCiAgICAgICAgcm9vdC5hZGRWaWV3KFVpLmJ1dHRvbih0aGlzLCBMMTBuLnQodGhpcywicG9wdXBfcHJldmlldyIpKSB7CiAgICAgICAgICAgIGlmICghcHJlZnMubW9uaXRvcmluZ0VuYWJsZWQpIHsKICAgICAgICAgICAgICAgIGFuZHJvaWQud2lkZ2V0LlRvYXN0Lm1ha2VUZXh0KHRoaXMsIEwxMG4udCh0aGlzLCJtb25pdG9yX29mZiIpLCBhbmRyb2lkLndpZGdldC5Ub2FzdC5MRU5HVEhfU0hPUlQpLnNob3coKQogICAgICAgICAgICB9IGVsc2UgaWYgKCFQZXJtaXNzaW9uVXRpbHMuaGFzT3ZlcmxheSh0aGlzKSkgewogICAgICAgICAgICAgICAgYW5kcm9pZC53aWRnZXQuVG9hc3QubWFrZVRleHQodGhpcywgTDEwbi50KHRoaXMsImF1dGhvcml6ZV9maXJzdCIpLCBhbmRyb2lkLndpZGdldC5Ub2FzdC5MRU5HVEhfU0hPUlQpLnNob3coKQogICAgICAgICAgICB9IGVsc2UgewogICAgICAgICAgICAgICAgdmFsIGludGVudCA9IEludGVudCh0aGlzLCBNb25pdG9yaW5nU2VydmljZTo6Y2xhc3MuamF2YSkuYXBwbHkgewogICAgICAgICAgICAgICAgICAgIGFjdGlvbiA9IE1vbml0b3JpbmdTZXJ2aWNlLkFDVElPTl9URVNUX1BPUFVQCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICB0cnkgeyBzdGFydEZvcmVncm91bmRTZXJ2aWNlKGludGVudCkgfQogICAgICAgICAgICAgICAgY2F0Y2ggKGU6RXhjZXB0aW9uKSB7CiAgICAgICAgICAgICAgICAgICAgcHJlZnMucmVjb3JkTW9uaXRvckRpYWdub3N0aWMoImVycm9yIiwgZS5qYXZhQ2xhc3Muc2ltcGxlTmFtZSArICI6ICIgKyAoZS5tZXNzYWdlID86ICIiKSkKICAgICAgICAgICAgICAgICAgICBhbmRyb2lkLndpZGdldC5Ub2FzdC5tYWtlVGV4dCh0aGlzLCBlLmphdmFDbGFzcy5zaW1wbGVOYW1lLCBhbmRyb2lkLndpZGdldC5Ub2FzdC5MRU5HVEhfTE9ORykuc2hvdygpCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICB9KQogICAgICAgIHJvb3QuYWRkVmlldyhVaS5idXR0b24odGhpcywgTDEwbi50KHRoaXMsInJlc3RhcnRfbW9uaXRvciIpKSB7CiAgICAgICAgICAgIGlmICghUGVybWlzc2lvblV0aWxzLmhhc1VzYWdlQWNjZXNzKHRoaXMpIHx8ICFQZXJtaXNzaW9uVXRpbHMuaGFzT3ZlcmxheSh0aGlzKSkgewogICAgICAgICAgICAgICAgYW5kcm9pZC53aWRnZXQuVG9hc3QubWFrZVRleHQodGhpcyxMMTBuLnQodGhpcywiYXV0aG9yaXplX2ZpcnN0IiksYW5kcm9pZC53aWRnZXQuVG9hc3QuTEVOR1RIX1NIT1JUKS5zaG93KCkKICAgICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgICAgIHByZWZzLm1vbml0b3JpbmdFbmFibGVkID0gdHJ1ZQogICAgICAgICAgICAgICAgdHJ5IHsKICAgICAgICAgICAgICAgICAgICBzdGFydEZvcmVncm91bmRTZXJ2aWNlKEludGVudCh0aGlzLCBNb25pdG9yaW5nU2VydmljZTo6Y2xhc3MuamF2YSkpCiAgICAgICAgICAgICAgICAgICAgcmVmcmVzaFN0YXR1cygpCiAgICAgICAgICAgICAgICB9IGNhdGNoKGU6RXhjZXB0aW9uKSB7CiAgICAgICAgICAgICAgICAgICAgcHJlZnMucmVjb3JkTW9uaXRvckRpYWdub3N0aWMoImVycm9yIixlLmphdmFDbGFzcy5zaW1wbGVOYW1lICsgIjogIiArIChlLm1lc3NhZ2UgPzogIiIpKQogICAgICAgICAgICAgICAgICAgIGFuZHJvaWQud2lkZ2V0LlRvYXN0Lm1ha2VUZXh0KHRoaXMsZS5qYXZhQ2xhc3Muc2ltcGxlTmFtZSxhbmRyb2lkLndpZGdldC5Ub2FzdC5MRU5HVEhfTE9ORykuc2hvdygpCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICB9KQogICAgICAgIHJvb3QuYWRkVmlldyhVaS5idXR0b24odGhpcywgIuKWpCAiICsgd2hlbihwcmVmcy5sYW5ndWFnZSkgewogICAgICAgICAgICAiZW4iIC0+ICJQcm9maWxlcyDCtyBxdWljayBzd2l0Y2giCiAgICAgICAgICAgICJqYSIgLT4gIuioreWumuOCueODreODg+ODiOOBruWIh+abvyIKICAgICAgICAgICAgInpoLUhhbnQiIC0+ICLlpJrlrZjmqpQgwrcg5b+r6YCf5YiH5o+bIgogICAgICAgICAgICBlbHNlIC0+ICLlpJrlrZjmoaMgwrcg5b+r6YCf5YiH5o2iIgogICAgICAgIH0pIHsgc3RhcnRBY3Rpdml0eShJbnRlbnQodGhpcyxQcm9maWxlc0FjdGl2aXR5OjpjbGFzcy5qYXZhKSkgfSkKICAgICAgICByb290LmFkZFZpZXcoVWkuYnV0dG9uKHRoaXMsICLilqYgIiArIEwxMG4udCh0aGlzLCJ3aWRnZXRfc2V0dXAiKSkgewogICAgICAgICAgICBzdGFydEFjdGl2aXR5KEludGVudCh0aGlzLCBXaWRnZXRTZXR1cEFjdGl2aXR5OjpjbGFzcy5qYXZhKSkKICAgICAgICB9KQogICAgICAgIHJvb3QuYWRkVmlldyhVaS5idXR0b24odGhpcywgTDEwbi50KHRoaXMsInF1aWNrX3NlYXJjaCIpKSB7CiAgICAgICAgICAgIHN0YXJ0QWN0aXZpdHkoSW50ZW50KHRoaXMsIFF1aWNrTGF1bmNoQWN0aXZpdHk6OmNsYXNzLmphdmEpKQogICAgICAgIH0pCiAgICAgICAgcm9vdC5hZGRWaWV3KFVpLmJ1dHRvbih0aGlzLCAi4o+zICIgKyBMMTBuLnQodGhpcywiZm9jdXNfdGl0bGUiKSkgeyBzdGFydEFjdGl2aXR5KEludGVudCh0aGlzLEZvY3VzQWN0aXZpdHk6OmNsYXNzLmphdmEpKSB9KQogICAgICAgIHJvb3QuYWRkVmlldyhVaS5idXR0b24odGhpcywgIuKGlyAiICsgTDEwbi50KHRoaXMsImxpbmtzX3RpdGxlIikpIHsgc3RhcnRBY3Rpdml0eShJbnRlbnQodGhpcyxDb250ZW50TGlua0FjdGl2aXR5OjpjbGFzcy5qYXZhKSkgfSkKICAgICAgICByb290LmFkZFZpZXcoVWkuYnV0dG9uKHRoaXMsIEwxMG4udCh0aGlzLCJzZWxlY3RlZF9hcHBzIikpIHsgc3RhcnRBY3Rpdml0eShJbnRlbnQodGhpcywgQXBwUGlja2VyQWN0aXZpdHk6OmNsYXNzLmphdmEpKSB9KQogICAgICAgIHJvb3QuYWRkVmlldyhVaS5idXR0b24odGhpcywgTDEwbi50KHRoaXMsInNldHRpbmdzIikpIHsgc3RhcnRBY3Rpdml0eShJbnRlbnQodGhpcywgU2V0dGluZ3NBY3Rpdml0eTo6Y2xhc3MuamF2YSkpIH0pCiAgICAgICAgcm9vdC5hZGRWaWV3KFVpLmJ1dHRvbih0aGlzLCBMMTBuLnQodGhpcywiYmFja3VwX3RpdGxlIikpIHsgc3RhcnRBY3Rpdml0eShJbnRlbnQodGhpcyxCYWNrdXBBY3Rpdml0eTo6Y2xhc3MuamF2YSkpIH0pCiAgICAgICAgcm9vdC5hZGRWaWV3KFVpLmJ1dHRvbih0aGlzLCBMMTBuLnQodGhpcywic3RhdHMiKSkgeyBzdGFydEFjdGl2aXR5KEludGVudCh0aGlzLCBTdGF0c0FjdGl2aXR5OjpjbGFzcy5qYXZhKSkgfSkKICAgICAgICByb290LmFkZFZpZXcoVWkuYnV0dG9uKHRoaXMsIEwxMG4udCh0aGlzLCJwb3B1cF9jdXN0b21pemUiKSkgeyBzdGFydEFjdGl2aXR5KEludGVudCh0aGlzLCBQb3B1cFNldHRpbmdzQWN0aXZpdHk6OmNsYXNzLmphdmEpKSB9KQogICAgICAgIHJvb3QuYWRkVmlldyhVaS50ZXh0KHRoaXMsIEwxMG4udCh0aGlzLCJiYWNrZ3JvdW5kX2hlbHAiKSwgMTMuNWYpKQogICAgICAgIHJvb3QuYWRkVmlldyhVaS5idXR0b24odGhpcywgTDEwbi50KHRoaXMsImJhdHRlcnkiKSkgeyBzdGFydEFjdGl2aXR5KEludGVudChTZXR0aW5ncy5BQ1RJT05fSUdOT1JFX0JBVFRFUllfT1BUSU1JWkFUSU9OX1NFVFRJTkdTKSkgfSkKICAgICAgICByb290LmFkZFZpZXcoVWkuYnV0dG9uKHRoaXMsIEwxMG4udCh0aGlzLCJhcHBfc3lzdGVtX3NldHRpbmdzIikpIHsKICAgICAgICAgICAgc3RhcnRBY3Rpdml0eShJbnRlbnQoU2V0dGluZ3MuQUNUSU9OX0FQUExJQ0FUSU9OX0RFVEFJTFNfU0VUVElOR1MsIFVyaS5wYXJzZSgicGFja2FnZTokcGFja2FnZU5hbWUiKSkpCiAgICAgICAgfSkKCiAgICAgICAgcm9vdC5hZGRWaWV3KFVpLmJ1dHRvbih0aGlzLCBMMTBuLnQodGhpcywiZXhpdF9pbnRlcmZhY2UiKSkgeyBmaW5pc2goKSB9KQogICAgICAgIHJvb3QuYWRkVmlldyhVaS5zZWN0aW9uKHRoaXMsIEwxMG4udCh0aGlzLCJwcml2YWN5IikpKQogICAgICAgIHJvb3QuYWRkVmlldyhVaS50ZXh0KHRoaXMsIEwxMG4udCh0aGlzLCJwcml2YWN5X2RldGFpbCIpLCAxMy41ZikpCiAgICAgICAgdmFsIHBvcyA9IGlmICg6OnBhZ2UuaXNJbml0aWFsaXplZCkgcGFnZS5zY3JvbGxZIGVsc2UgcHJlZnMuc2F2ZWRTY3JvbGwoIm1haW4iKQogICAgICAgIHBhZ2U9U2Nyb2xsVmlldyh0aGlzKS5hcHBseSB7IGlzRmlsbFZpZXdwb3J0PXRydWU7c2V0QmFja2dyb3VuZENvbG9yKEFwcGVhcmFuY2UucGFsZXR0ZSh0aGlzQE1haW5BY3Rpdml0eSkuYmcpO2FkZFZpZXcocm9vdCkgfQogICAgICAgIHNldENvbnRlbnRWaWV3KHBhZ2UpCiAgICAgICAgcGFnZS5wb3N0IHsgcGFnZS5zY3JvbGxUbygwLHBvcykgfQogICAgICAgIHJlZnJlc2hTdGF0dXMoKQogICAgfQoKICAgIG92ZXJyaWRlIGZ1biBvblBhdXNlKCkgewogICAgICAgIGlmICg6OnBhZ2UuaXNJbml0aWFsaXplZCkgcHJlZnMuc2F2ZVNjcm9sbCgibWFpbiIscGFnZS5zY3JvbGxZKQogICAgICAgIHN1cGVyLm9uUGF1c2UoKQogICAgfQoKICAgIHByaXZhdGUgZnVuIHJlZnJlc2hTdGF0dXMoZXh0cmE6IFN0cmluZz8gPSBudWxsKSB7CiAgICAgICAgcHJlZnMucm9sbERheUlmTmVlZGVkKCkKICAgICAgICB2YWwgcnVsZXMgPSBwcmVmcy5ydWxlcygpLnZhbHVlcy5jb3VudCB7IGl0LmVuYWJsZWQgfQogICAgICAgIHZhbCB1c2FnZSA9IGlmIChQZXJtaXNzaW9uVXRpbHMuaGFzVXNhZ2VBY2Nlc3ModGhpcykpICLinJMiIGVsc2UgIuKclyIKICAgICAgICB2YWwgb3ZlcmxheSA9IGlmIChQZXJtaXNzaW9uVXRpbHMuaGFzT3ZlcmxheSh0aGlzKSkgIuKckyIgZWxzZSAi4pyXIgogICAgICAgIHZhbCBoZWFydGJlYXQgPSBwcmVmcy5tb25pdG9yRGlhZ25vc3RpYygiaGVhcnRiZWF0IikudG9Mb25nT3JOdWxsKCkgPzogMEwKICAgICAgICB2YWwgZnJlc2hIZWFydGJlYXQgPSBoZWFydGJlYXQgPiAwTCAmJiAoU3lzdGVtLmN1cnJlbnRUaW1lTWlsbGlzKCkgLSBoZWFydGJlYXQpIGluIDBMLi4xMF8wMDBMCiAgICAgICAgdmFsIG1vbml0b3IgPSB3aGVuIHsKICAgICAgICAgICAgIXByZWZzLm1vbml0b3JpbmdFbmFibGVkIC0+IEwxMG4udCh0aGlzLCJtb25pdG9yX29mZiIpCiAgICAgICAgICAgIGZyZXNoSGVhcnRiZWF0IC0+IEwxMG4udCh0aGlzLCJkaWFnX3J1bm5pbmciKQogICAgICAgICAgICBlbHNlIC0+IEwxMG4udCh0aGlzLCJkaWFnX3N0b3BwZWQiKQogICAgICAgIH0KICAgICAgICBzdGF0dXNUZXh0LnRleHQgPSBMMTBuLnQodGhpcywicGVybWlzc2lvbnMiKSsiOiAkdXNhZ2UgLyAkb3ZlcmxheSAgwrcgICRtb25pdG9yXG4iK0wxMG4udCh0aGlzLCJzdW1tYXJ5X2FwcHMiKSsiOiAkcnVsZXMgICAiK0wxMG4udCh0aGlzLCJzdW1tYXJ5X2Jsb2NrcyIpKyI6ICR7cHJlZnMuYmxvY2tzVG9kYXkoKX0iICsKICAgICAgICAgICAgKGV4dHJhPy5sZXQgeyAiXG4kaXQiIH0gPzogIiIpCiAgICB9CgogICAgcHJpdmF0ZSBmdW4gZHAodmFsdWU6IEludCk6IEludCA9ICh2YWx1ZSAqIHJlc291cmNlcy5kaXNwbGF5TWV0cmljcy5kZW5zaXR5KS50b0ludCgpCn0K
+package app.barapause.mobile
+
+import android.Manifest
+import android.app.Activity
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.provider.Settings
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.Switch
+
+class MainActivity : Activity() {
+    private lateinit var page: ScrollView
+    private lateinit var prefs: Prefs
+    private lateinit var statusText: android.widget.TextView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        prefs = Prefs(this)
+        Appearance.applyWindow(this)
+        render()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Only recover when the owner explicitly enabled monitoring. Android 13+
+        // system Force Stop/Task Manager Stop cannot be bypassed by a background job.
+        if (::prefs.isInitialized && prefs.monitoringEnabled &&
+            PermissionUtils.hasUsageAccess(this) && PermissionUtils.hasOverlay(this)) {
+            if (!MonitoringService.isRunning) {
+                try {
+                    val i=Intent(this,MonitoringService::class.java)
+                    if(Build.VERSION.SDK_INT>=26)startForegroundService(i) else startService(i)
+                    prefs.recordMonitorDiagnostic("resume_recovery","started")
+                } catch(e:Exception) {
+                    prefs.recordMonitorDiagnostic("resume_recovery",
+                        "blocked:"+e.javaClass.simpleName)
+                }
+            }
+        }
+        if (::statusText.isInitialized) { Appearance.applyWindow(this); render() }
+    }
+
+    private fun render() {
+        val root = Ui.column(this)
+        val hero = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = android.view.Gravity.CENTER_VERTICAL
+            setPadding(dp(18), dp(16), dp(18), dp(16))
+            background = Ui.cardBackground(this@MainActivity)
+        }
+        hero.addView(ImageView(this).apply {
+            setImageResource(R.drawable.capybara_mascot)
+            layoutParams = LinearLayout.LayoutParams(dp(92), dp(92))
+        })
+        hero.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), 0, 0, 0)
+            addView(Ui.title(this@MainActivity, "BaraPause"))
+            addView(Ui.text(this@MainActivity, L10n.t(this@MainActivity,"home_desc"), 14.5f))
+        }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        root.addView(hero)
+
+        statusText = Ui.text(this, "", 14.5f)
+        root.addView(statusText)
+
+        root.addView(Ui.button(this, "🌐 " + L10n.t(this,"language") + " · " +
+            L10n.t(this, when (prefs.language) {
+                "zh-Hans" -> "language_zh"
+                "zh-Hant" -> "language_tw"
+                "ja" -> "language_ja"
+                "en" -> "language_en"
+                else -> "language_system"
+            })) {
+            val codes=listOf("system","zh-Hans","zh-Hant","en","ja")
+            val keys=listOf("language_system","language_zh","language_tw","language_en","language_ja")
+            android.app.AlertDialog.Builder(this).setTitle(L10n.t(this,"language"))
+                .setSingleChoiceItems(keys.map { L10n.t(this,it) }.toTypedArray(),codes.indexOf(prefs.language)) { d,n ->
+                    prefs.language=codes[n]
+                    WidgetUpdater.refresh(this)
+                    d.dismiss()
+                    render()
+                }.show()
+        })
+        root.addView(Ui.section(this, L10n.t(this,"permissions")))
+        root.addView(Ui.text(this,
+            L10n.t(this,"permission_detail"),
+            13.5f
+        ))
+        root.addView(Ui.button(this, "① "+L10n.t(this,"usage_permission")) {
+            startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+        })
+        root.addView(Ui.button(this, "② "+L10n.t(this,"overlay_permission")) {
+            startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+        })
+        if (Build.VERSION.SDK_INT >= 33) {
+            root.addView(Ui.button(this, "③ "+L10n.t(this,"notification_permission")) {
+                requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7)
+            })
+        }
+
+        root.addView(Ui.section(this, L10n.t(this,"status")))
+        val monitorSwitch = Switch(this).apply {
+            text = L10n.t(this@MainActivity,"monitor")
+            textSize = 18f
+            isChecked = prefs.monitoringEnabled
+            setPadding(0, dp(18), 0, dp(8))
+            setOnCheckedChangeListener { _, checked ->
+                if (checked && (!PermissionUtils.hasUsageAccess(this@MainActivity) || !PermissionUtils.hasOverlay(this@MainActivity))) {
+                    isChecked = false
+                    prefs.monitoringEnabled = false
+                    refreshStatus(L10n.t(this@MainActivity,"authorize_first"))
+                    return@setOnCheckedChangeListener
+                }
+                prefs.monitoringEnabled = checked
+                val i = Intent(this@MainActivity, MonitoringService::class.java)
+                if (checked) {
+                    if (Build.VERSION.SDK_INT >= 26) startForegroundService(i) else startService(i)
+                } else {
+                    stopService(i)
+                }
+                refreshStatus()
+            }
+        }
+        root.addView(monitorSwitch)
+        root.addView(Ui.button(this, L10n.t(this,"diagnostics")) {
+            val beat = prefs.monitorDiagnostic("heartbeat").toLongOrNull() ?: 0L
+            val alive = beat > 0 && System.currentTimeMillis() - beat < 10_000L
+            val report = (if (alive) L10n.t(this,"diag_running") else L10n.t(this,"diag_stopped")) +
+                "\n" + L10n.t(this,"diag_fg") + ": " + prefs.monitorDiagnostic("foreground") +
+                "\n" + L10n.t(this,"diag_elapsed") + ": " + prefs.monitorDiagnostic("seconds") + "s" +
+                "\n" + L10n.t(this,"diag_reason") + ": " + prefs.monitorDiagnostic("reason") +
+                "\n" + L10n.t(this,"diag_trigger") + ": " + prefs.monitorDiagnostic("last_trigger") +
+                "\n" + L10n.t(this,"diag_error") + ": " + prefs.monitorDiagnostic("error") +
+                "\n" + "Boot: " + prefs.monitorDiagnostic("boot_error") +
+                "\n" + "Resume: " + prefs.monitorDiagnostic("resume_recovery") +
+                "\n" + "Profile: " + prefs.monitorDiagnostic("profile_change")
+            android.app.AlertDialog.Builder(this).setTitle(L10n.t(this,"diagnostics"))
+                .setMessage(report).setPositiveButton("OK",null).show()
+        })
+        root.addView(Ui.button(this, L10n.t(this,"popup_preview")) {
+            if (!prefs.monitoringEnabled) {
+                android.widget.Toast.makeText(this, L10n.t(this,"monitor_off"), android.widget.Toast.LENGTH_SHORT).show()
+            } else if (!PermissionUtils.hasOverlay(this)) {
+                android.widget.Toast.makeText(this, L10n.t(this,"authorize_first"), android.widget.Toast.LENGTH_SHORT).show()
+            } else {
+                val intent = Intent(this, MonitoringService::class.java).apply {
+                    action = MonitoringService.ACTION_TEST_POPUP
+                }
+                try { startForegroundService(intent) }
+                catch (e:Exception) {
+                    prefs.recordMonitorDiagnostic("error", e.javaClass.simpleName + ": " + (e.message ?: ""))
+                    android.widget.Toast.makeText(this, e.javaClass.simpleName, android.widget.Toast.LENGTH_LONG).show()
+                }
+            }
+        })
+        root.addView(Ui.button(this, L10n.t(this,"restart_monitor")) {
+            if (!PermissionUtils.hasUsageAccess(this) || !PermissionUtils.hasOverlay(this)) {
+                android.widget.Toast.makeText(this,L10n.t(this,"authorize_first"),android.widget.Toast.LENGTH_SHORT).show()
+            } else {
+                prefs.monitoringEnabled = true
+                try {
+                    startForegroundService(Intent(this, MonitoringService::class.java))
+                    refreshStatus()
+                } catch(e:Exception) {
+                    prefs.recordMonitorDiagnostic("error",e.javaClass.simpleName + ": " + (e.message ?: ""))
+                    android.widget.Toast.makeText(this,e.javaClass.simpleName,android.widget.Toast.LENGTH_LONG).show()
+                }
+            }
+        })
+        root.addView(Ui.button(this, "▤ " + when(prefs.language) {
+            "en" -> "Profiles · quick switch"
+            "ja" -> "設定スロットの切替"
+            "zh-Hant" -> "多存檔 · 快速切換"
+            else -> "多存档 · 快速切换"
+        }) { startActivity(Intent(this,ProfilesActivity::class.java)) })
+        root.addView(Ui.button(this, "▦ " + L10n.t(this,"widget_setup")) {
+            startActivity(Intent(this, WidgetSetupActivity::class.java))
+        })
+        root.addView(Ui.button(this, L10n.t(this,"quick_search")) {
+            startActivity(Intent(this, QuickLaunchActivity::class.java))
+        })
+        root.addView(Ui.button(this, "⏳ " + L10n.t(this,"focus_title")) { startActivity(Intent(this,FocusActivity::class.java)) })
+        root.addView(Ui.button(this, "↗ " + L10n.t(this,"links_title")) { startActivity(Intent(this,ContentLinkActivity::class.java)) })
+        root.addView(Ui.button(this, L10n.t(this,"selected_apps")) { startActivity(Intent(this, AppPickerActivity::class.java)) })
+        root.addView(Ui.button(this, L10n.t(this,"settings")) { startActivity(Intent(this, SettingsActivity::class.java)) })
+        root.addView(Ui.button(this, L10n.t(this,"backup_title")) { startActivity(Intent(this,BackupActivity::class.java)) })
+        root.addView(Ui.button(this, L10n.t(this,"stats")) { startActivity(Intent(this, StatsActivity::class.java)) })
+        root.addView(Ui.button(this, L10n.t(this,"popup_customize")) { startActivity(Intent(this, PopupSettingsActivity::class.java)) })
+        root.addView(Ui.text(this, L10n.t(this,"background_help"), 13.5f))
+        root.addView(Ui.button(this, L10n.t(this,"battery")) { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) })
+        root.addView(Ui.button(this, L10n.t(this,"app_system_settings")) {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+        })
+
+        root.addView(Ui.button(this, L10n.t(this,"exit_interface")) { finish() })
+        root.addView(Ui.section(this, L10n.t(this,"privacy")))
+        root.addView(Ui.text(this, L10n.t(this,"privacy_detail"), 13.5f))
+        val pos = if (::page.isInitialized) page.scrollY else prefs.savedScroll("main")
+        page=ScrollView(this).apply { isFillViewport=true;setBackgroundColor(Appearance.palette(this@MainActivity).bg);addView(root) }
+        setContentView(page)
+        page.post { page.scrollTo(0,pos) }
+        refreshStatus()
+    }
+
+    override fun onPause() {
+        if (::page.isInitialized) prefs.saveScroll("main",page.scrollY)
+        super.onPause()
+    }
+
+    private fun refreshStatus(extra: String? = null) {
+        prefs.rollDayIfNeeded()
+        val rules = prefs.rules().values.count { it.enabled }
+        val usage = if (PermissionUtils.hasUsageAccess(this)) "✓" else "✗"
+        val overlay = if (PermissionUtils.hasOverlay(this)) "✓" else "✗"
+        val heartbeat = prefs.monitorDiagnostic("heartbeat").toLongOrNull() ?: 0L
+        val freshHeartbeat = heartbeat > 0L && (System.currentTimeMillis() - heartbeat) in 0L..10_000L
+        val monitor = when {
+            !prefs.monitoringEnabled -> L10n.t(this,"monitor_off")
+            freshHeartbeat -> L10n.t(this,"diag_running")
+            else -> L10n.t(this,"diag_stopped")
+        }
+        statusText.text = L10n.t(this,"permissions")+": $usage / $overlay  ·  $monitor\n"+L10n.t(this,"summary_apps")+": $rules   "+L10n.t(this,"summary_blocks")+": ${prefs.blocksToday()}" +
+            (extra?.let { "\n$it" } ?: "")
+    }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+}
