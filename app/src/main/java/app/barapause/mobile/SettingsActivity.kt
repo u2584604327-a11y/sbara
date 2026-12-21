@@ -31,10 +31,10 @@ class SettingsActivity : Activity() {
         root.addView(Ui.navHeader(this,tr("settings")))
         root.addView(Ui.section(this,tr("break")))
         root.addView(Ui.button(this,tr("break")+": "+fmtDuration(prefs.effectiveBreakSeconds())) {
-            chooseDuration(tr("break"),prefs.breakSeconds, 60) { if(prefs.testMode) prefs.testBreakSeconds=it else prefs.breakSeconds=it;recreate() }
+            chooseDuration("break", prefs.effectiveBreakSeconds(), 60) { if(prefs.testMode) prefs.testBreakSeconds=it else prefs.breakSeconds=it;recreate() }
         })
         root.addView(Ui.button(this,tr("extension")+": "+fmtDuration(prefs.effectiveExtensionSeconds())) {
-            chooseDuration(tr("extension"),prefs.extensionSeconds, 30) { if(prefs.testMode) prefs.testExtensionSeconds=it else prefs.extensionSeconds=it;recreate() }
+            chooseDuration("extension", prefs.effectiveExtensionSeconds(), 30) { if(prefs.testMode) prefs.testExtensionSeconds=it else prefs.extensionSeconds=it;recreate() }
         })
         root.addView(Ui.button(this,tr("extensions")+": ${prefs.maxExtensionsPerDay}") {
             val items=(0..5).map { it.toString() }.toTypedArray()
@@ -100,40 +100,14 @@ class SettingsActivity : Activity() {
         super.onPause()
     }
 
-    private fun chooseDuration(title:String,originalSeconds:Int,maxMinutes:Int,save:(Int)->Unit) {
-        val choices=mutableListOf<Pair<String,Int>>()
-        if(prefs.testMode) { choices.add("15 "+tr("seconds") to 15);choices.add("30 "+tr("seconds") to 30);choices.add("1 "+tr("minute") to 60) }
-        if(!prefs.testMode) listOf(1,3,5,10,15,20,30,45,60).filter { it<=maxMinutes }
-            .forEach { choices.add("$it "+tr("minute") to it*60) }
-        val texts=choices.map { it.first }.toMutableList()
-        if(!prefs.testMode) texts.add(tr("custom"))
-        AlertDialog.Builder(this).setTitle(title).setItems(texts.toTypedArray()) { _,index ->
-            if(index==choices.size) {
-                val input=EditText(this).apply {
-                    inputType=InputType.TYPE_CLASS_NUMBER
-                    setText((originalSeconds/60).coerceAtLeast(1).toString())
-                    hint=tr("enter_minutes")
-                }
-                val wrapper=LinearLayout(this).apply {
-                    setPadding(Ui.dp(this@SettingsActivity,20),0,Ui.dp(this@SettingsActivity,20),0)
-                    addView(input)
-                }
-                val dialog=AlertDialog.Builder(this).setTitle(tr("custom"))
-                    .setView(wrapper).setNegativeButton(tr("cancel"),null)
-                    .setPositiveButton(tr("save"),null).create()
-                dialog.setOnShowListener {
-                    dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-                        val x=input.text.toString().toIntOrNull()
-                        if(x==null || x !in 1..maxMinutes) input.error="1–$maxMinutes"
-                        else { save(x*60);dialog.dismiss() }
-                    }
-                }
-                dialog.show()
-            } else save(choices[index].second)
-        }.show()
+    private fun chooseDuration(key: String, currentSeconds: Int, maxMinutes: Int, save: (Int) -> Unit) {
+        val testing = prefs.testMode
+        DurationPicker.show(this, tr(key), if (testing) "test_$key" else key,
+            if (testing) 1 else 60, if (testing) 15..60 else 1..maxMinutes,
+            if (testing) listOf(15, 30, 45, 60) else listOf(1, 3, 5, 10, 15, 20, 30),
+            currentSeconds, saved = save)
     }
-    private fun fmtDuration(seconds:Int):String =
-        if(seconds<60) "$seconds "+tr("seconds") else "${seconds/60} "+tr("minute")
+    private fun fmtDuration(seconds: Int): String = DurationPicker.label(this, seconds)
     private fun pickTime(minute:Int,save:(Int)->Unit) =
         TimePickerDialog(this,{_,h,m->save(h*60+m)},minute/60,minute%60,true).show()
     private fun clock(x:Int):String=String.format(Locale.ROOT,"%02d:%02d",x/60,x%60)
