@@ -15,6 +15,7 @@ import android.widget.TextView
 class FocusActivity : Activity() {
     private lateinit var prefs:Prefs
     private lateinit var status:TextView
+    private lateinit var quickStart: TextView
     private val handler=Handler(Looper.getMainLooper())
     private val refresh=object:Runnable {
         override fun run() {
@@ -31,12 +32,17 @@ class FocusActivity : Activity() {
         root.addView(Ui.text(this,L10n.t(this,"focus_explain"),14f))
         status=Ui.title(this,"")
         root.addView(status)
-        listOf(25,50,90).forEach { minutes ->
-            root.addView(Ui.button(this,"$minutes "+L10n.t(this,"minute")+" · "+L10n.t(this,"focus_start")) {
-                confirmStart(minutes)
-            })
+        val recent = DurationPicker.recent(this, "focus")?.takeIf { it in 300..10800 } ?: 1500
+        val quick = Ui.button(this, quickLabel(recent)) {
+            confirmStart((DurationPicker.recent(this, "focus")?.takeIf { it in 300..10800 } ?: 1500) / 60)
         }
-        root.addView(Ui.button(this,L10n.t(this,"focus_custom")) { customDuration() })
+        root.addView(quick)
+        root.addView(Ui.button(this, L10n.t(this,"duration_choose")) {
+            DurationPicker.show(this, L10n.t(this,"focus_title"), "focus", 60, 5..180,
+                listOf(15, 25, 50, 90), DurationPicker.recent(this, "focus") ?: 1500,
+                rememberOnSave = false) { confirmStart(it / 60) }
+        })
+        quickStart = quick
         root.addView(Ui.button(this,L10n.t(this,"focus_stop")) {
             if(prefs.isFocusActive()) {
                 AlertDialog.Builder(this).setTitle(L10n.t(this,"focus_stop"))
@@ -63,34 +69,17 @@ class FocusActivity : Activity() {
         status.text=if(s>0L) "%02d:%02d:%02d".format(java.util.Locale.ROOT,s/3600,(s/60)%60,s%60)
             else L10n.t(this,"focus_inactive")
     }
+    private fun quickLabel(seconds: Int): String =
+        L10n.t(this, "focus_start") + " · " + DurationPicker.label(this, seconds)
+
     private fun confirmStart(minutes:Int) {
         AlertDialog.Builder(this).setTitle(L10n.t(this,"focus_start"))
             .setMessage("$minutes "+L10n.t(this,"minute")+"\n"+L10n.t(this,"focus_confirm"))
             .setNegativeButton(L10n.t(this,"cancel"),null)
-            .setPositiveButton(L10n.t(this,"save")) { _,_ -> prefs.startFocus(minutes);updateStatus() }
+            .setPositiveButton(L10n.t(this,"save")) { _,_ -> prefs.startFocus(minutes)
+                DurationPicker.remember(this, "focus", minutes * 60)
+                quickStart.text = quickLabel(minutes * 60)
+                updateStatus() }
             .show()
-    }
-    private fun customDuration() {
-        val input=EditText(this).apply {
-            inputType=InputType.TYPE_CLASS_NUMBER
-            hint="5–180"
-            setText("25")
-        }
-        val wrapper=LinearLayout(this).apply {
-            setPadding(Ui.dp(this@FocusActivity,20),0,Ui.dp(this@FocusActivity,20),0)
-            addView(input)
-        }
-        val dialog=AlertDialog.Builder(this).setTitle(L10n.t(this,"focus_custom"))
-            .setView(wrapper)
-            .setNegativeButton(L10n.t(this,"cancel"),null)
-            .setPositiveButton(L10n.t(this,"save"),null).create()
-        dialog.setOnShowListener {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-                val n=input.text.toString().toIntOrNull()
-                if(n==null || n !in 5..180) input.error="5–180"
-                else { dialog.dismiss();confirmStart(n) }
-            }
-        }
-        dialog.show()
     }
 }
