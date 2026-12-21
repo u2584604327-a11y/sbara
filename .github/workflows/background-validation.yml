@@ -38,22 +38,11 @@ jobs:
       - name: Verify APK exists
         run: test -f app/build/outputs/apk/debug/app-debug.apk
 
-      - name: Boot Android 35 and validate monitor lifecycle
-        timeout-minutes: 17
+      - name: Prepare lifecycle smoke script
         shell: bash
         run: |
+          cat > /tmp/bara-smoke.sh <<'BARA_SMOKE'
           set -eu
-          sudo chmod a+rw /dev/kvm
-          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
-          command -v sdkmanager avdmanager adb
-          set +o pipefail
-          yes | sdkmanager --licenses >/dev/null
-          set -o pipefail
-          sdkmanager "system-images;android-35;google_apis;x86_64" emulator
-          echo no | avdmanager create avd -n bara-ci -k "system-images;android-35;google_apis;x86_64" --force
-          nohup "$ANDROID_HOME/emulator/emulator" -avd bara-ci -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim -no-snapshot > /tmp/bara-emulator.log 2>&1 &
-          timeout 360 adb wait-for-device
-          timeout 360 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == "1" ]]; do sleep 3; done'
           adb shell locksettings set-disabled true
           adb shell wm size 1080x1920
           adb shell wm density 320
@@ -89,3 +78,15 @@ jobs:
           start
           expect_running
           echo "PASS: opt-in, Home, screen off, Force stop and explicit reopen"
+          BARA_SMOKE
+      - name: Enable KVM
+        run: sudo chmod a+rw /dev/kvm
+      - name: Boot Android 35 and validate monitor lifecycle
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          emulator-boot-timeout: 420
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash /tmp/bara-smoke.sh
