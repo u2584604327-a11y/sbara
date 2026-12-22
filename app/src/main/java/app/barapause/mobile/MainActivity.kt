@@ -30,8 +30,7 @@ class MainActivity : Activity() {
         // system Force Stop/Task Manager Stop cannot be bypassed by a background job.
         if (::prefs.isInitialized && prefs.monitoringEnabled &&
             PermissionUtils.hasUsageAccess(this) && PermissionUtils.hasOverlay(this)) {
-            val last=prefs.monitorDiagnostic("heartbeat").toLongOrNull() ?: 0L
-            if(last==0L || System.currentTimeMillis()-last > 20_000L) {
+            if (!MonitoringService.isRunning) {
                 try {
                     val i=Intent(this,MonitoringService::class.java)
                     if(Build.VERSION.SDK_INT>=26)startForegroundService(i) else startService(i)
@@ -191,7 +190,11 @@ class MainActivity : Activity() {
         root.addView(Ui.button(this, L10n.t(this,"backup_title")) { startActivity(Intent(this,BackupActivity::class.java)) })
         root.addView(Ui.button(this, L10n.t(this,"stats")) { startActivity(Intent(this, StatsActivity::class.java)) })
         root.addView(Ui.button(this, L10n.t(this,"popup_customize")) { startActivity(Intent(this, PopupSettingsActivity::class.java)) })
+        root.addView(Ui.text(this, L10n.t(this,"background_help"), 13.5f))
         root.addView(Ui.button(this, L10n.t(this,"battery")) { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) })
+        root.addView(Ui.button(this, L10n.t(this,"app_system_settings")) {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+        })
 
         root.addView(Ui.button(this, L10n.t(this,"exit_interface")) { finish() })
         root.addView(Ui.section(this, L10n.t(this,"privacy")))

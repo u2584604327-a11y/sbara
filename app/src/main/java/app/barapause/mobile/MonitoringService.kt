@@ -20,9 +20,14 @@ import android.util.Log
 class MonitoringService : Service() {
     companion object {
         const val ACTION_TEST_POPUP = "app.barapause.mobile.ACTION_TEST_POPUP"
+        private const val ACTION_STOP_MONITORING = "app.barapause.mobile.ACTION_STOP_MONITORING"
+        @Volatile var isRunning = false
+            private set
+
         const val ACTION_PROFILE_CHANGED = "app.barapause.mobile.ACTION_PROFILE_CHANGED"
     }
     private var previewUntilElapsed = 0L
+    private lateinit var power: PowerManager
 
     private val handler = Handler(Looper.getMainLooper())
     private val ticker = object : Runnable {
@@ -31,7 +36,7 @@ class MonitoringService : Service() {
                 Log.e("BaraPause", "Monitor tick error", e)
                 if (::prefs.isInitialized) prefs.recordMonitorDiagnostic("error", e.javaClass.simpleName + ": " + (e.message ?: ""))
             }
-            handler.postDelayed(this, 1000L)
+            if (isRunning) handler.postDelayed(this, if (power.isInteractive) 1000L else 5000L)
         }
     }
     private lateinit var prefs: Prefs
@@ -45,6 +50,7 @@ class MonitoringService : Service() {
     override fun onCreate() {
         super.onCreate()
         prefs = Prefs(this)
+        power = getSystemService(POWER_SERVICE) as PowerManager
         detector = ForegroundAppDetector(this)
         overlay = OverlayController(this)
         createChannel()
@@ -54,14 +60,20 @@ class MonitoringService : Service() {
         } else {
             startForeground(1001, notification)
         }
+        isRunning = true
         lastTickElapsed = SystemClock.elapsedRealtime()
         prefs.recordMonitorDiagnostic("last_start", System.currentTimeMillis().toString())
         handler.post(ticker)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (!prefs.monitoringEnabled) {
-            stopSelf()
+        if (intent?.action == ACTION_STOP_MONITORING) {
+            prefs.monitoringEnabled = false
+            stopMonitoringNow()
+            return START_NOT_STICKY
+        }
+        if (!prefs.monitoringEnabled || !PermissionUtils.hasUsageAccess(this) || !PermissionUtils.hasOverlay(this)) {
+            stopMonitoringNow()
             return START_NOT_STICKY
         }
         if (intent?.action == ACTION_PROFILE_CHANGED) {
@@ -88,17 +100,22 @@ class MonitoringService : Service() {
         super.onTaskRemoved(rootIntent)
     }
 
+    private fun stopMonitoringNow() {
+        isRunning = false
+        handler.removeCallbacks(ticker)
+        overlay.hide()
+        stopForeground(STOP_FOREGROUND_REMOVE)
+        stopSelf()
+    }
+
     private fun tick() {
         if (!prefs.monitoringEnabled || !PermissionUtils.hasUsageAccess(this) || !PermissionUtils.hasOverlay(this)) {
-            lastPkg=null
-            lastTickElapsed=SystemClock.elapsedRealtime()
-            overlay.hide()
             prefs.recordMonitorDiagnostic("reason", "permission_or_switch_disabled")
+            stopMonitoringNow()
             return
         }
         prefs.recordMonitorDiagnostic("heartbeat", System.currentTimeMillis().toString())
-        val pm = getSystemService(POWER_SERVICE) as PowerManager
-        if (!pm.isInteractive) {
+        if (!power.isInteractive) {
             overlay.hide()
             lastPkg = null
             lastTickElapsed = SystemClock.elapsedRealtime()
@@ -225,6 +242,8 @@ class MonitoringService : Service() {
     private fun buildNotification(content: String = L10n.t(this,"not_monitoring")): android.app.Notification {
         val intent = Intent(this, MainActivity::class.java)
         val pi = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val stopIntent = Intent(this, MonitoringService::class.java).setAction(ACTION_STOP_MONITORING)
+        val stop = PendingIntent.getService(this, 1, stopIntent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val builder = android.app.Notification.Builder(this, "monitor")
         return builder
             .setSmallIcon(R.drawable.ic_stat_barapause)
@@ -234,10 +253,12 @@ class MonitoringService : Service() {
             .setCategory(android.app.Notification.CATEGORY_STATUS)
             .setOngoing(true)
             .setContentIntent(pi)
+            .addAction(android.app.Notification.Action.Builder(R.drawable.ic_stat_barapause, L10n.t(this, "stop_monitoring_action"), stop).build())
             .build()
     }
 
     override fun onDestroy() {
+        isRunning = false
         handler.removeCallbacks(ticker)
         if (::prefs.isInitialized) prefs.recordMonitorDiagnostic("last_destroy", System.currentTimeMillis().toString())
         overlay.hide()

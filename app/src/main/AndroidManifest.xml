@@ -59,6 +59,7 @@
 
         <service
             android:name=".MonitoringService"
+            android:stopWithTask="false"
             android:exported="false"
             android:foregroundServiceType="specialUse">
             <property
